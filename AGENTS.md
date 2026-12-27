@@ -20,6 +20,20 @@ For application work, prefer changes in `handlers/` and `views/`. Change framewo
 internals only when the requested task requires it. Preserve application files
 when updating the framework.
 
+## Application logic belongs in handlers
+
+Gonzo is primarily a filesystem router. Handlers are the default home for
+request-specific application logic: input validation, database queries through
+$app->db(), pagination, resource-not-found responses, and preparation of view data.
+Keep that flow explicit in the handler; views handle presentation.
+
+Do not move queries into application subclass methods merely to make handlers
+short or to wrap each table operation. A simple query used in two handlers may
+be repeated when an abstraction would add more indirection than value.
+Extract logic only for concrete reuse or complexity that benefits from separation.
+An application may extend GonzoPHP for shared helpers and supported framework
+extension points, but that class is not a mandatory database or service layer.
+
 ## Conventions
 
 - Use lowercase file and directory names.
@@ -75,6 +89,8 @@ Routing rules:
 - Leading and trailing slashes are trimmed; empty internal segments are rejected.
 - Each segment is URL-decoded once and must match `[a-z0-9_-]+`.
   Dots, encoded separators, uppercase names, and other characters return 404.
+- The segment `__item__` is reserved and returns 404, so it cannot be a dynamic
+  value: on case-insensitive filesystems it would match the `__ITEM__` directory.
 - Resolved files, including symlink targets, must remain inside the handler root.
 - URLs are currently relative to the site root; subdirectory mount prefixes are
   not removed automatically.

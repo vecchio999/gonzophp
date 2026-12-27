@@ -67,6 +67,8 @@ The file takes precedence over the directory index. Query strings do not affect
 selection and remain available in $_GET. Leading and trailing slashes are
 trimmed; empty segments inside the path are rejected. Each segment is decoded
 once and accepts only lowercase ASCII letters, digits, underscores, and hyphens.
+The segment __item__ is reserved and returns 404, because on case-insensitive
+filesystems it would match the __ITEM__ directory.
 No .php suffix is needed in route URLs. Invalid or missing routes return HTTP
 404 with Not Found. Resolved handler files must stay inside the handler root,
 including when symbolic links are involved. A missing handler directory is a

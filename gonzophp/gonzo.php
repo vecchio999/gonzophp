@@ -480,7 +480,8 @@ class GonzoPHP
      *
      * Ignore the query string and trim leading and trailing slashes. Decode
      * each segment once and accept only lowercase ASCII letters, digits,
-     * underscores, and hyphens. Empty internal segments are invalid.
+     * underscores, and hyphens. Empty internal segments are invalid, and
+     * __item__ is reserved because it can match the __ITEM__ directory.
      *
      * Traverse one segment at a time. On the last segment a static PHP file
      * takes precedence; otherwise prefer a static directory over __ITEM__.
@@ -512,8 +513,9 @@ class GonzoPHP
         foreach ($segments as $index => $segment) {
             $segment = rawurldecode($segment);
 
-            // Accept lowercase route names and reject path traversal.
-            if (!preg_match('/\A[a-z0-9_-]+\z/', $segment)) {
+            // Accept lowercase route names and reject path traversal. Reserve
+            // __item__, which matches __ITEM__ on case-insensitive filesystems.
+            if ($segment === '__item__' || !preg_match('/\A[a-z0-9_-]+\z/', $segment)) {
                 return null;
             }
 
