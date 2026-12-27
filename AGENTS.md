@@ -13,6 +13,7 @@ features that have not been implemented.
 - `gonzophp/gonzo.php`: the `GonzoPHP` framework class.
 - `handlers/`: application request handlers.
 - `views/`: application templates.
+- `tests/`: router tests (`run.php`), their application, and fixture handlers.
 - `.htaccess`: centralized routing and HTTP access protections for framework
   files, application directories, and project documentation.
 
@@ -341,6 +342,10 @@ avoid including secrets in exception messages.
 Use PHP syntax checks for changed PHP files and focused execution checks.
 For routing or access-control changes, also verify HTTP behavior under Apache:
 normal pages should work and protected paths should return 403.
+After changing the router, run `php tests/run.php` and add checks for new rules,
+with fixtures in `tests/handlers/`. It uses PHP's built-in server and no external
+dependencies; it does not cover `.htaccess`. Do not add bundled application
+handlers just for tests.
 Report what was actually tested and any remaining limitations.
 
 ## Optional MySQL connection (PDO)

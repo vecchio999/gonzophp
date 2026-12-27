@@ -46,6 +46,7 @@ index.php               Public entry point
 gonzophp/gonzo.php       GonzoPHP framework class
 handlers/index.php      Initial application handler
 views/                  Application templates
+tests/                  Router tests; not needed in production
 AGENTS.md               Instructions for AI coding assistants
 README.txt              This guide
 
@@ -265,7 +266,7 @@ The existing local project folder keeps its name, GonzoPHP.
 ACCESS PROTECTION
 
 The root .htaccess centralizes access protection: it blocks direct requests
-to gonzophp, handlers, views, AGENTS.md, and README.txt. No internal .htaccess
+to gonzophp, handlers, views, tests, AGENTS.md, and README.txt. No internal .htaccess
 files are required in these directories.
 Directory listings are disabled. These protections do not prevent PHP from
 including application files internally.
@@ -274,12 +275,25 @@ After deployment, verify:
 - / displays Gonzo PHP.
 - A path without a matching handler, such as /utenti/davide, returns HTTP 404.
 - /handlers/index.php, /views/, and /gonzophp/gonzo.php return HTTP 403.
+- /tests/run.php returns HTTP 403, if the tests directory was deployed.
 - /AGENTS.md and /README.txt return HTTP 403.
 - An existing directory without an index returns HTTP 403.
 
 These files must be served through the intended Apache configuration for the
 protections to apply. Serving the project with a different server requires
 recreating and verifying the same protections.
+
+ROUTER TESTS
+
+Run the tests from the project directory after changing the router:
+
+php tests/run.php
+
+The script needs only the PHP command line. It starts PHP's built-in server on
+a free local port, sends requests to the routes in tests/handlers, and prints
+any failures. The exit code is 0 on success and 1 otherwise. Application
+handlers are not used. Apache rules in .htaccess are not covered; verify them
+separately as described above. The fixtures include symbolic links.
 
 WORKING WITH AI
 

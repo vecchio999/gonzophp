@@ -8,8 +8,8 @@ RewriteRule (^|/)(?:\.git(?:/|$)|\.gitignore$|\.env(?:[./]|$)) - [F,NC]
 # Block direct HTTP access to project documentation.
 RewriteRule ^(?:agents\.md|readme\.txt)(?:/|$) - [F,NC]
 
-# Block direct HTTP access to framework and application directories.
-RewriteRule ^(?:gonzophp|handlers|views)(?:/|$) - [F,NC]
+# Block direct HTTP access to framework, application, and test directories.
+RewriteRule ^(?:gonzophp|handlers|views|tests)(?:/|$) - [F,NC]
 
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
